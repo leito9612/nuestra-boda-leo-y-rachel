@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>(function(){var V="1797104541";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var V="1797105028";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#6c1d2d">
@@ -134,6 +134,33 @@ p,h1,h2,h3{margin:0}
 .dot{width:22px;height:22px;border-radius:50%;border:0;background:var(--accent-soft);cursor:pointer;padding:0}
 .dot[aria-current="true"]{background:#8c3445}
 .dot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.photo-img img,.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.zoomable{cursor:zoom-in}
+.zoomable:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.tap-hint{font:italic 500 14px/1.4 var(--serif);color:#6b4650}
+.tap-hint[hidden]{display:none}
+/* wedding photos: arched main photo + 2×2 below, each with a gold hairline frame around it */
+.album{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;width:84%;margin-top:10px}
+.ph{position:relative;margin:0;aspect-ratio:4/5;border-radius:6px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(#ebe7e0,#dcd5cb);color:#a39a90;outline:1px solid rgba(196,160,103,.9);outline-offset:4px;box-shadow:0 12px 20px -14px rgba(40,10,20,.5)}
+.ph:first-child{grid-column:1/-1;aspect-ratio:4/5;border-radius:999px 999px 6px 6px}
+.ph img{position:absolute;inset:0}
+.ph .photo-icon{width:30%}
+.ph:first-child .photo-icon{width:22%}
+/* photo viewer */
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(28,7,13,.96);color:#f6e6d6;overflow:hidden}
+.lb::backdrop{background:rgba(28,7,13,.6)}
+.lb[open]{display:block}
+.lb-on{overflow:hidden}
+.lb-track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:calc(66px + env(safe-area-inset-top)) 14px calc(78px + env(safe-area-inset-bottom));box-sizing:border-box}
+.lb-slide img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 18px 40px -16px rgba(0,0,0,.7)}
+.lb-x,.lb-nav{width:44px;height:44px;border-radius:50%;border:1px solid rgba(196,160,103,.75);background:rgba(108,29,45,.55);color:#f6e6d6;display:grid;place-items:center;cursor:pointer;padding:0}
+.lb-x{position:absolute;z-index:1;top:calc(12px + env(safe-area-inset-top));right:12px}
+.lb-x svg,.lb-nav svg{width:20px;height:20px}
+.lb-x:focus-visible,.lb-nav:focus-visible{outline:2px solid #f6e6d6;outline-offset:3px}
+.lb-bar{position:absolute;z-index:1;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:22px}
+.lb-n{font:600 13px/1 var(--serif);letter-spacing:.2em;min-width:4.5em;text-align:center}
 
 /* long text */
 
@@ -593,7 +620,7 @@ html[lang="en"] .gift-tag{font-size:14cqw}
   <a class="tb-btn" href="#rsvp-sec" aria-label="Confirmar asistencia" data-en-aria-label="RSVP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19.5s-6.8-4.3-6.8-9.6a3.9 3.9 0 0 1 6.8-2.5 3.9 3.9 0 0 1 6.8 2.5c0 5.3-6.8 9.6-6.8 9.6z"/></svg></a>
 </header>
 <nav class="tb-menu" id="tb-menu" aria-label="Apartados" data-en-aria-label="Sections" hidden>
-  <a href="#cuenta" data-en="Countdown">Cuenta regresiva</a><a href="#recuerdos" data-en="Our memories">Nuestros recuerdos</a><a href="#vestimenta" data-en="Dress code">Código de vestimenta</a><a href="#programa" data-en="Order of the day">Programa del día</a><a href="#regalos" data-en="Gifts">Regalos</a><a href="#detalles" data-en="The big day">Detalles del gran día</a><a href="#rsvp-sec" data-en="RSVP">Confirmar asistencia</a>
+  <a href="#cuenta" data-en="Countdown">Cuenta regresiva</a><a href="#recuerdos" data-en="Our memories">Nuestros recuerdos</a><a href="#boda" data-en="Our wedding">Nuestra boda</a><a href="#vestimenta" data-en="Dress code">Código de vestimenta</a><a href="#programa" data-en="Order of the day">Programa del día</a><a href="#regalos" data-en="Gifts">Regalos</a><a href="#detalles" data-en="The big day">Detalles del gran día</a><a href="#rsvp-sec" data-en="RSVP">Confirmar asistencia</a>
 <div class="lang lang-menu" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" lang="es" aria-pressed="true">Español</button><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button></div>
 </nav>
 <main class="page">
@@ -676,7 +703,7 @@ html[lang="en"] .gift-tag{font-size:14cqw}
     <p class="rec-eyebrow reveal" data-en="Moments that made us who we are">Momentos que nos hicieron nosotros</p>
     <h2 class="it-title reveal" data-en="Our memories">Nuestros recuerdos</h2>
     <span class="chev reveal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-    <div class="gallery reveal" id="gallery" tabindex="0" aria-label="Galería de fotos, desliza para ver más" data-en-aria-label="Photo gallery, swipe to see more">
+    <div class="gallery reveal" id="gallery" data-album tabindex="0" aria-label="Galería de fotos, desliza para ver más" data-en-aria-label="Photo gallery, swipe to see more">
       <div class="slide" role="group" aria-roledescription="foto" aria-label="Foto 1 de 5" data-en-aria-label="Photo 1 of 5"><div class="photo-img"><svg class="photo-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="19" r="3.5" fill="currentColor"/><path d="M8 35 19 24l8 7 5-5 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div>
       <div class="slide" role="group" aria-roledescription="foto" aria-label="Foto 2 de 5" data-en-aria-label="Photo 2 of 5"><div class="photo-img"><svg class="photo-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="19" r="3.5" fill="currentColor"/><path d="M8 35 19 24l8 7 5-5 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div>
       <div class="slide" role="group" aria-roledescription="foto" aria-label="Foto 3 de 5" data-en-aria-label="Photo 3 of 5"><div class="photo-img"><svg class="photo-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="19" r="3.5" fill="currentColor"/><path d="M8 35 19 24l8 7 5-5 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div>
@@ -690,6 +717,22 @@ html[lang="en"] .gift-tag{font-size:14cqw}
       <button class="dot" type="button" data-i="3" aria-label="Ver foto 4" data-en-aria-label="View photo 4"></button>
       <button class="dot" type="button" data-i="4" aria-label="Ver foto 5" data-en-aria-label="View photo 5"></button>
     </div>
+    <p class="tap-hint" hidden data-en="Tap a photo to see it larger">Toca una foto para verla en grande</p>
+  </section>
+  <div class="divider reveal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19.5s-6.8-4.3-6.8-9.6a3.9 3.9 0 0 1 6.8-2.5 3.9 3.9 0 0 1 6.8 2.5c0 5.3-6.8 9.6-6.8 9.6z"/></svg></div>
+
+  <section class="sec" id="boda" aria-label="Nuestra boda" data-en-aria-label="Our wedding">
+    <p class="rec-eyebrow reveal" data-en="A glimpse of the big day">Un adelanto del gran día</p>
+    <h2 class="it-title reveal" data-en="Our wedding">Nuestra boda</h2>
+    <span class="chev reveal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+    <div class="album reveal" data-album role="group" aria-label="Fotos de la boda" data-en-aria-label="Wedding photos">
+      <figure class="ph" aria-label="Foto 1 de 5" data-en-aria-label="Photo 1 of 5"><svg class="photo-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="19" r="3.5" fill="currentColor"/><path d="M8 35 19 24l8 7 5-5 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></figure>
+      <figure class="ph" aria-label="Foto 2 de 5" data-en-aria-label="Photo 2 of 5"><svg class="photo-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="19" r="3.5" fill="currentColor"/><path d="M8 35 19 24l8 7 5-5 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></figure>
+      <figure class="ph" aria-label="Foto 3 de 5" data-en-aria-label="Photo 3 of 5"><svg class="photo-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="19" r="3.5" fill="currentColor"/><path d="M8 35 19 24l8 7 5-5 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></figure>
+      <figure class="ph" aria-label="Foto 4 de 5" data-en-aria-label="Photo 4 of 5"><svg class="photo-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="19" r="3.5" fill="currentColor"/><path d="M8 35 19 24l8 7 5-5 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></figure>
+      <figure class="ph" aria-label="Foto 5 de 5" data-en-aria-label="Photo 5 of 5"><svg class="photo-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="19" r="3.5" fill="currentColor"/><path d="M8 35 19 24l8 7 5-5 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></figure>
+    </div>
+    <p class="tap-hint" hidden data-en="Tap a photo to see it larger">Toca una foto para verla en grande</p>
   </section>
   <div class="divider reveal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19.5s-6.8-4.3-6.8-9.6a3.9 3.9 0 0 1 6.8-2.5 3.9 3.9 0 0 1 6.8 2.5c0 5.3-6.8 9.6-6.8 9.6z"/></svg></div>
 
@@ -872,6 +915,11 @@ html[lang="en"] .gift-tag{font-size:14cqw}
     <div class="foot-div" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19.5s-6.8-4.3-6.8-9.6a3.9 3.9 0 0 1 6.8-2.5 3.9 3.9 0 0 1 6.8 2.5c0 5.3-6.8 9.6-6.8 9.6z"/></svg></div>
     <p class="foot-date" data-en="March 13, 2027">13 de marzo de 2027</p>
   </footer>
+  <dialog class="lb" id="lb" aria-label="Foto en grande" data-en-aria-label="Photo, enlarged">
+    <button class="lb-x" id="lb-x" type="button" aria-label="Cerrar" data-en-aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="lb-track" id="lb-track"></div>
+    <div class="lb-bar"><button class="lb-nav" id="lb-prev" type="button" aria-label="Foto anterior" data-en-aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="lb-n" id="lb-n" aria-live="polite"></span><button class="lb-nav" id="lb-next" type="button" aria-label="Foto siguiente" data-en-aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </dialog>
 </main>
 
 <button class="sound" id="sound" type="button" aria-label="Pausar la música" aria-pressed="true">
@@ -1002,6 +1050,55 @@ const dots = [...document.querySelectorAll("#dots .dot")];
 const setDot = i => dots.forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
 gallery.addEventListener("scroll", () => setDot(Math.round(gallery.scrollLeft / gallery.clientWidth)), { passive: true });
 dots.forEach(d => d.addEventListener("click", () => gallery.scrollTo({ left: Number(d.dataset.i) * gallery.clientWidth, behavior: motion ? "smooth" : "auto" })));
+
+// Fotos (recuerdos y boda): al tocar una se abre en grande y se desliza entre las de ese apartado
+const lb = document.getElementById("lb");
+const lbTrack = document.getElementById("lb-track");
+const lbNum = document.getElementById("lb-n");
+let lbCount = 0;
+const lbAt = () => Math.round(lbTrack.scrollLeft / lbTrack.clientWidth);
+const lbLabel = () => { lbNum.textContent = `${lbAt() + 1} / ${lbCount}`; };
+const lbGo = i => lbTrack.scrollTo({ left: Math.max(0, Math.min(lbCount - 1, i)) * lbTrack.clientWidth, behavior: motion ? "smooth" : "auto" });
+function lbOpen(imgs, i) {
+  lbCount = imgs.length;
+  lbTrack.replaceChildren(...imgs.map(im => {
+    const slide = document.createElement("div");
+    slide.className = "lb-slide";
+    const big = new Image();
+    big.src = im.currentSrc || im.src;
+    big.alt = im.alt;
+    slide.append(big);
+    return slide;
+  }));
+  root.classList.add("lb-on");
+  if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+  lbTrack.scrollLeft = i * lbTrack.clientWidth;
+  lbLabel();
+}
+function lbClose() { if (lb.close) lb.close(); else { lb.removeAttribute("open"); root.classList.remove("lb-on"); } }
+lb.addEventListener("close", () => root.classList.remove("lb-on"));
+lbTrack.addEventListener("scroll", lbLabel, { passive: true });
+document.getElementById("lb-x").addEventListener("click", lbClose);
+document.getElementById("lb-prev").addEventListener("click", () => lbGo(lbAt() - 1));
+document.getElementById("lb-next").addEventListener("click", () => lbGo(lbAt() + 1));
+lbTrack.addEventListener("click", e => { if (e.target.classList.contains("lb-slide")) lbClose(); });
+lb.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") lbGo(lbAt() + 1);
+  if (e.key === "ArrowLeft") lbGo(lbAt() - 1);
+});
+document.querySelectorAll("[data-album]").forEach(album => {
+  const imgs = [...album.querySelectorAll("img")];
+  imgs.forEach((im, i) => {
+    const tile = im.closest(".photo-img, .ph");
+    tile.classList.add("zoomable");
+    tile.tabIndex = 0;
+    tile.setAttribute("role", "button");
+    tile.addEventListener("click", () => lbOpen(imgs, i));
+    tile.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lbOpen(imgs, i); } });
+  });
+  const hint = album.parentElement.querySelector(".tap-hint");
+  if (hint) hint.hidden = !imgs.length;
+});
 
 // Cómo llegar: Apple Maps en iPhone, iPad y Mac; Google Maps en los demás
 if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) document.querySelectorAll("a[data-apple]").forEach(a => { a.href = a.dataset.apple; });
