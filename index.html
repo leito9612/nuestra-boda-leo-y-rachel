@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>(function(){var V="1797111734";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var V="1797112494";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#6c1d2d">
@@ -927,6 +927,8 @@ html[lang="en"] .gift-tag{font-size:14cqw}
 const CONFIG = {
   wedding: "2027-03-13T17:30:00-05:00",
   whatsapp: ["17862706399", "17868781706"], // números de los novios, con código de país, solo dígitos
+  // Aviso automático por Telegram: bot propio de los novios (token de @BotFather) y el chat donde llegan los avisos.
+  telegram: { token: "", chat: "" },
   // Aviso automático por WhatsApp a los novios (CallMeBot): basta con que uno tenga su apikey; quien no la tenga no recibe aviso.
   notify: [
     { phone: "+17862706399", apikey: "" },
@@ -1129,8 +1131,13 @@ function show(n) {
   nextBtn.textContent = n === 2 ? t("confirm") : t("next");
   errEl.hidden = true;
 }
-const notifyTo = () => CONFIG.notify.filter(n => n.apikey);
-const autoNotify = () => notifyTo().length > 0;
+// Avisos automáticos: Telegram (si hay bot) y WhatsApp vía CallMeBot (a quien tenga apikey)
+const tg = CONFIG.telegram;
+const notifyUrls = msg => [
+  ...(tg.token && tg.chat ? [`https://api.telegram.org/bot${tg.token}/sendMessage?chat_id=${encodeURIComponent(tg.chat)}&text=${encodeURIComponent(`💌 Nueva confirmación · Boda Leo & Rachel\n\n${msg}`)}`] : []),
+  ...CONFIG.notify.filter(n => n.apikey).map(n => `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(n.phone)}&text=${encodeURIComponent(`*Nueva confirmación · Boda Leo & Rachel*\n${msg}`)}&apikey=${encodeURIComponent(n.apikey)}`)
+];
+const autoNotify = () => notifyUrls("").length > 0;
 function fail(msg) { errEl.textContent = msg; errEl.hidden = false; }
 function buildMessage() {
   const a = form.attend.value;
@@ -1156,8 +1163,7 @@ form.addEventListener("submit", async e => {
     if (autoNotify()) {
       nextBtn.disabled = true;
       nextBtn.textContent = t("sending");
-      const note = `*Nueva confirmación · Boda Leo & Rachel*\n${msg}`;
-      const sent = await Promise.all(notifyTo().map(n => fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(n.phone)}&text=${encodeURIComponent(note)}&apikey=${encodeURIComponent(n.apikey)}`, { mode: "no-cors", keepalive: true }).then(() => true, () => false)));
+      const sent = await Promise.all(notifyUrls(msg).map(u => fetch(u, { mode: "no-cors", keepalive: true }).then(() => true, () => false)));
       nextBtn.disabled = false;
       if (!sent.some(Boolean)) return manualSend(msg);
       document.getElementById("r-thanks").hidden = false;
