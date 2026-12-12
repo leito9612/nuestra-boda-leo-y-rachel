@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#6c1d2d">
+<title>Fotos de la boda · Leo &amp; Rachel</title>
+<meta name="description" content="Comparte tus fotos y videos de la boda de Leo &amp; Rachel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leito9612.github.io/nuestra-boda-leo-y-rachel/fotos/">
+<meta property="og:title" content="Fotos de la boda · Leo &amp; Rachel">
+<meta property="og:description" content="Comparte tus fotos y videos de nuestra boda.">
+<link rel="icon" type="image/png" sizes="180x180" href="../icono.png?v=2a369ad8">
+<link rel="apple-touch-icon" href="../icono.png?v=2a369ad8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap">
+<style>
+/* Página para que los invitados suban fotos y videos de la boda: mismo estilo que la invitación (crema, rojo vino, dorado). */
+:root{
+  color-scheme:light;
+  --paper:#f4efe6; --card:#f9f6ef; --line:#ddd5c6; --ink:#3f3a36; --muted:#776e66;
+  --wine:#6c1d2d; --wine-dark:#541423; --on-wine:#f8efea; --gold:#c4a067; --gold-dark:#a8864c;
+  --ok:#3f6b4a; --bad:#a23a3a;
+  --script:"Great Vibes","Pinyon Script","Snell Roundhand",cursive;
+  --serif:"Cormorant Garamond","EB Garamond",Garamond,Georgia,serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.45;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.page{position:relative;max-width:520px;margin:0 auto;padding:34px 20px 40px;overflow:hidden;min-height:100vh}
+.corner{position:absolute;pointer-events:none;user-select:none;z-index:0}
+.c-rama{top:0;left:0;width:132px;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
+.c-linea{top:0;right:0;width:84px}
+.c-rama-b{bottom:0;right:0;width:86px;-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+.lang{position:absolute;top:14px;right:16px;z-index:3;display:flex;border:1px solid var(--line);border-radius:999px;background:rgba(249,246,239,.85);overflow:hidden}
+.lang button{all:unset;cursor:pointer;font:600 12px/1 var(--serif);letter-spacing:.14em;padding:8px 11px;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--wine);color:var(--on-wine)}
+header{position:relative;z-index:1;text-align:center;padding-top:26px}
+.seal{width:96px;height:auto;display:block;margin:0 auto 10px;filter:drop-shadow(0 6px 10px rgba(80,50,20,.25))}
+.eyebrow{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:0}
+.names{font-family:var(--script);font-weight:400;font-size:62px;line-height:1.05;color:var(--wine);margin:6px 0 2px}
+.date{color:var(--gold-dark);letter-spacing:.3em;font-size:14px;margin:0}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0;color:var(--gold)}
+.divider::before,.divider::after{content:"";height:1px;width:78px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{transform:scaleX(-1)}
+.card{position:relative;z-index:1;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px 24px;
+  box-shadow:0 18px 40px -26px rgba(60,30,25,.45)}
+h1{font-weight:500;font-size:31px;line-height:1.15;color:var(--wine);margin:0 0 8px;text-align:center}
+.lead{margin:0 0 20px;text-align:center;color:var(--ink)}
+label{display:block;font-size:16px;color:var(--muted);margin:0 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:19px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,160,103,.25)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;border:0;border-radius:999px;cursor:pointer;
+  font:600 19px/1.2 var(--serif);letter-spacing:.02em;padding:17px 20px;background:linear-gradient(180deg,#7d2537,var(--wine-dark));color:var(--on-wine);
+  box-shadow:0 12px 22px -12px rgba(84,20,35,.8);-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn svg{width:24px;height:24px;flex:none}
+.btn.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine);box-shadow:none}
+.hint{font-size:15px;color:var(--muted);text-align:center;margin:12px 0 0}
+.status{margin-top:22px}
+.status-text{text-align:center;font-size:18px;color:var(--wine);margin:0 0 8px}
+.bar{height:8px;border-radius:999px;background:#ebe3d5;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--wine));transition:width .25s}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.tile{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#e9e1d3}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block}
+.tile .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(40,12,18,.45);color:#fff;font:600 15px var(--serif)}
+.tile.done .ov{background:transparent;align-items:flex-end;justify-content:flex-end;padding:6px}
+.tile.done .ov span{width:26px;height:26px;border-radius:50%;background:var(--ok);display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.tile.fail .ov{background:rgba(120,25,25,.72);text-align:center;padding:6px;font-size:13px;line-height:1.2}
+.tile .vid{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;font:12px system-ui,sans-serif;padding:2px 6px}
+.ring{width:34px;height:34px;border-radius:50%;background:conic-gradient(#fff var(--p,0%),rgba(255,255,255,.25) 0);-webkit-mask:radial-gradient(circle,transparent 11px,#000 12px);mask:radial-gradient(circle,transparent 11px,#000 12px)}
+.thanks{text-align:center;margin-top:18px}
+.thanks h2{font-family:var(--script);font-weight:400;font-size:52px;line-height:1;color:var(--wine);margin:6px 0 4px}
+.thanks p{margin:0}
+.errors{margin:14px 0 0;color:var(--bad);font-size:16px;text-align:center}
+footer{position:relative;z-index:1;text-align:center;margin-top:26px;font-size:15px;color:var(--muted)}
+footer a{color:var(--wine)}
+@media (max-width:360px){.names{font-size:54px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <img class="corner c-rama" src="../rama-sup.webp?v=dab8ab62" alt="" width="465" height="469">
+  <img class="corner c-linea" src="../linea-sup.webp?v=3e8efabb" alt="" width="267" height="224">
+  <img class="corner c-rama-b" src="../rama-inf.webp?v=6598343a" alt="" width="269" height="524">
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+
+  <header>
+    <img class="seal" src="../sello2.png?v=d58fc6c0" alt="" width="266" height="270">
+    <p class="eyebrow" data-en="Our wedding">Nuestra boda</p>
+    <p class="names">Leo &amp; Rachel</p>
+    <p class="date">13 · 03 · 2027</p>
+    <div class="divider" aria-hidden="true">♡</div>
+  </header>
+
+  <main class="card">
+    <h1 data-en="Share your photos &amp; videos">Comparte tus fotos y videos</h1>
+    <p class="lead" data-en="Help us keep every moment of our day. Everything you upload comes straight to us.">Ayúdanos a guardar cada momento de nuestro día. Todo lo que subas nos llega directo a nosotros.</p>
+
+    <div id="pick-area">
+      <label for="who" data-en="Your name (optional)">Tu nombre (opcional)</label>
+      <input id="who" type="text" autocomplete="name" maxlength="60" placeholder="Para saber de quién son" data-en-placeholder="So we know who they’re from">
+      <input id="files" type="file" accept="image/*,video/*" multiple hidden>
+      <button class="btn" id="pick" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>
+        <span data-en="Choose photos &amp; videos">Elegir fotos y videos</span>
+      </button>
+      <p class="hint" data-en="You can pick several at once. Short videos (up to 50&nbsp;MB).">Puedes elegir varias a la vez. Videos cortos (hasta 50&nbsp;MB).</p>
+    </div>
+
+    <section class="status" id="status" hidden aria-live="polite">
+      <p class="status-text" id="status-text"></p>
+      <div class="bar"><i id="bar"></i></div>
+      <p class="hint" id="keep-open" data-en="Please keep this page open until it finishes.">Deja esta página abierta hasta que termine.</p>
+    </section>
+
+    <section class="thanks" id="thanks" hidden aria-live="polite">
+      <h2 id="thanks-title"></h2>
+      <p id="thanks-text"></p>
+      <p class="errors" id="errors" hidden></p>
+      <button class="btn" id="more" type="button"><span data-en="Upload more">Subir más</span></button>
+    </section>
+
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>
+    <a href="../" data-en="See the invitation">Ver la invitación</a>
+  </footer>
+</div>
+
+<script>
+// Las fotos y videos se mandan al bot de Telegram de los novios (@BodaLeoRachelBot), el mismo de las confirmaciones.
+const TG = { token: "9060972046:AAE2j0JR2JayMQCclp3AYSNLMYOjlbhPceA", chat: "6369596847" };
+const MB = 1024 * 1024;
+const MAX = 50 * MB;        // límite de Telegram para lo que sube un bot
+const MAX_PHOTO = 10 * MB;  // más grande que esto va como archivo (sin comprimir)
+
+const T = {
+  es: {
+    sending: (i, n) => `Enviando ${i} de ${n}…`,
+    done: n => n === 1 ? "Ya nos llegó tu foto o video. ¡Gracias por compartir este día con nosotros!" : `Ya nos llegaron tus ${n} fotos y videos. ¡Gracias por compartir este día con nosotros!`,
+    some: (ok, n) => `Nos llegaron ${ok} de ${n}.`,
+    big: "Muy grande (máx. 50 MB)",
+    fail: "No se pudo enviar",
+    failHelp: "Revisa tu conexión y toca «Subir más» para intentarlo otra vez.",
+    bigHelp: "Los videos de más de 50 MB no se pueden enviar. Prueba con uno más corto.",
+    thanks: "¡Gracias!", oops: "¡Ups!",
+    nothing: "No se pudo enviar nada. Revisa tu conexión a internet e inténtalo otra vez.",
+    leave: "Todavía se están enviando tus fotos. ¿Seguro que quieres salir?",
+    photo: "📸 Foto", video: "🎥 Video", from: "de", guest: "un invitado", tag: "Fotos de la boda",
+  },
+  en: {
+    sending: (i, n) => `Sending ${i} of ${n}…`,
+    done: n => n === 1 ? "Your photo or video reached us. Thank you for sharing this day with us!" : `All ${n} of your photos and videos reached us. Thank you for sharing this day with us!`,
+    some: (ok, n) => `${ok} of ${n} reached us.`,
+    big: "Too large (max 50 MB)",
+    fail: "Couldn’t send",
+    failHelp: "Check your connection and tap “Upload more” to try again.",
+    bigHelp: "Videos over 50 MB can’t be sent. Try a shorter one.",
+    thanks: "Thank you!", oops: "Oops!",
+    nothing: "Nothing could be sent. Please check your internet connection and try again.",
+    leave: "Your photos are still uploading. Are you sure you want to leave?",
+    photo: "📸 Foto", video: "🎥 Video", from: "de", guest: "un invitado", tag: "Fotos de la boda",
+  },
+};
+// Igual que la invitación: español por defecto y recuerda si el invitado eligió inglés
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let lang = store.get("boda-lang") === "en" ? "en" : "es";
+const t = k => T[lang][k];
+const $ = id => document.getElementById(id);
+
+// Idioma: data-en cambia el texto, data-en-placeholder el placeholder (igual que en la invitación)
+document.querySelectorAll("[data-en]").forEach(el => { el.dataset.es = el.innerHTML; });
+document.querySelectorAll("[data-en-placeholder]").forEach(el => { el.dataset.esPlaceholder = el.placeholder; });
+function setLang(l) {
+  lang = l; document.documentElement.lang = l; store.set("boda-lang", l);
+  document.querySelectorAll("[data-en]").forEach(el => { el.innerHTML = l === "en" ? el.dataset.en : el.dataset.es; });
+  document.querySelectorAll("[data-en-placeholder]").forEach(el => { el.placeholder = l === "en" ? el.dataset.enPlaceholder : el.dataset.esPlaceholder; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
+  if (last) showResult(last);
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+
+const who = $("who");
+who.value = store.get("boda-nombre") || "";
+who.addEventListener("change", () => store.set("boda-nombre", who.value.trim()));
+
+$("pick").addEventListener("click", () => $("files").click());
+$("more").addEventListener("click", () => { $("thanks").hidden = true; $("pick-area").hidden = false; $("grid").innerHTML = ""; last = null; $("files").click(); });
+$("files").addEventListener("change", e => { const list = [...e.target.files]; e.target.value = ""; if (list.length) upload(list); });
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const isVideo = f => /^video\//.test(f.type) || /\.(mov|mp4|m4v|3gp|webm|avi)$/i.test(f.name);
+const isHeic = f => /hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
+
+// Un envío a Telegram con barra de progreso
+function post(method, field, file, caption, onProgress) {
+  return new Promise(resolve => {
+    const fd = new FormData();
+    fd.append("chat_id", TG.chat);
+    fd.append("caption", caption);
+    if (method === "sendVideo") fd.append("supports_streaming", "true");
+    fd.append(field, file, file.name || (field + (isVideo(file) ? ".mp4" : ".jpg")));
+    const x = new XMLHttpRequest();
+    x.open("POST", `https://api.telegram.org/bot${TG.token}/${method}`);
+    x.upload.onprogress = ev => { if (ev.lengthComputable) onProgress(ev.loaded / ev.total); };
+    x.onload = () => { let r; try { r = JSON.parse(x.responseText); } catch (e) { r = { ok: false }; } resolve(r); };
+    x.onerror = x.ontimeout = () => resolve({ ok: false, network: true });
+    x.send(fd);
+  });
+}
+
+// Foto → sendPhoto (se ve en el chat); video → sendVideo; si Telegram no lo acepta así, se manda como archivo
+async function sendOne(file, caption, onProgress) {
+  const ways = [];
+  if (isVideo(file)) ways.push(["sendVideo", "video"]);
+  else if (file.size <= MAX_PHOTO && !isHeic(file)) ways.push(["sendPhoto", "photo"]);
+  ways.push(["sendDocument", "document"]);
+  for (const [method, field] of ways) {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const r = await post(method, field, file, caption, onProgress);
+      if (r.ok) return true;
+      if (r.error_code === 429) { await sleep(((r.parameters && r.parameters.retry_after) || 3) * 1000 + 300); continue; }
+      if (r.network) { await sleep(1500 * (attempt + 1)); continue; }
+      break; // Telegram lo rechazó con este método: probar el siguiente
+    }
+  }
+  return false;
+}
+
+let busy = false, last = null;
+window.addEventListener("beforeunload", e => { if (busy) { e.preventDefault(); e.returnValue = t("leave"); return t("leave"); } });
+
+function tile(file) {
+  const el = document.createElement("div");
+  el.className = "tile";
+  const url = URL.createObjectURL(file);
+  if (isVideo(file)) {
+    const v = document.createElement("video");
+    v.muted = true; v.playsInline = true; v.preload = "metadata"; v.src = url + "#t=0.1";
+    el.append(v);
+    const tag = document.createElement("span"); tag.className = "vid"; tag.textContent = "▶"; el.append(tag);
+  } else {
+    const im = new Image(); im.alt = ""; im.decoding = "async"; im.src = url; el.append(im);
+  }
+  const ov = document.createElement("div"); ov.className = "ov"; ov.innerHTML = '<div class="ring"></div>';
+  el.append(ov);
+  $("grid").append(el);
+  return el;
+}
+
+async function upload(files) {
+  busy = true;
+  const name = who.value.trim();
+  if (name) store.set("boda-nombre", name);
+  $("pick-area").hidden = true; $("thanks").hidden = true; $("status").hidden = false;
+  let lock = null;
+  try { lock = await navigator.wakeLock.request("screen"); } catch (e) {}
+  const tiles = files.map(tile);
+  const total = files.reduce((s, f) => s + f.size, 0) || 1;
+  let sent = 0, ok = 0; const errs = [];
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i], el = tiles[i], ring = el.querySelector(".ring");
+    $("status-text").textContent = t("sending")(i + 1, files.length);
+    el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (f.size > MAX) {
+      el.classList.add("fail"); el.querySelector(".ov").textContent = t("big"); errs.push("big");
+    } else {
+      const caption = `${isVideo(f) ? T.es.video : T.es.photo} ${T.es.from} ${name || T.es.guest} · ${T.es.tag}`;
+      const good = await sendOne(f, caption, p => {
+        if (ring) ring.style.setProperty("--p", Math.round(p * 100) + "%");
+        $("bar").style.width = Math.min(100, (sent + p * f.size) / total * 100) + "%";
+      });
+      if (good) { ok++; el.classList.add("done"); el.querySelector(".ov").innerHTML = "<span>✓</span>"; }
+      else { el.classList.add("fail"); el.querySelector(".ov").textContent = t("fail"); errs.push("fail"); }
+    }
+    sent += f.size;
+    $("bar").style.width = Math.min(100, sent / total * 100) + "%";
+  }
+  if (lock) lock.release().catch(() => {});
+  busy = false;
+  last = { ok, n: files.length, onlyBig: errs.length > 0 && errs.every(x => x === "big") };
+  showResult(last);
+}
+
+function showResult({ ok, n, onlyBig }) {
+  $("status").hidden = true; $("thanks").hidden = false;
+  const e = $("errors");
+  $("thanks-title").textContent = ok ? t("thanks") : t("oops");
+  e.hidden = ok === n;
+  if (ok === n) $("thanks-text").textContent = t("done")(n);
+  else { $("thanks-text").textContent = ok ? t("some")(ok, n) : ""; e.textContent = onlyBig ? t("bigHelp") : ok ? t("failHelp") : t("nothing"); }
+}
+
+if (lang === "en") setLang("en");
+</script>
+</body>
+</html>
