@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>(function(){var V="1797106993";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var V="1797111373";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#6c1d2d">
@@ -142,9 +142,9 @@ p,h1,h2,h3{margin:0}
 .tap-hint{font:italic 500 14px/1.4 var(--serif);color:#6b4650}
 .tap-hint[hidden]{display:none}
 /* photo viewer */
-.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(28,7,13,.96);color:#f6e6d6;overflow:hidden}
-.lb::backdrop{background:rgba(28,7,13,.6)}
-.lb[open]{display:block}
+.viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(28,7,13,.96);color:#f6e6d6;overflow:hidden}
+.viewer::backdrop{background:rgba(28,7,13,.6)}
+.viewer[open]{display:block}
 .lb-on{overflow:hidden}
 .lb-track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 .lb-track::-webkit-scrollbar{display:none}
@@ -861,7 +861,6 @@ html[lang="en"] .gift-tag{font-size:14cqw}
       <div class="step" data-step="0">
         <p class="step-title" data-en="Your details">Tus datos</p>
         <div class="f"><label for="r-name" data-en="Full name *">Nombre completo *</label><input id="r-name" name="name" type="text" autocomplete="name" placeholder="Ingrese su nombre completo" data-en-placeholder="Enter your full name"></div>
-        <div class="f"><label for="r-email" data-en="Email *">Correo electrónico *</label><input id="r-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com" data-en-placeholder="you@email.com"></div>
         <div class="f"><label for="r-phone" data-en="Phone (optional)">Teléfono (opcional)</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000"></div>
         <div class="f"><span class="lbl" id="attend-lbl" data-en="Will you attend?">¿Asistirá?</span>
           <div class="choices" role="radiogroup" aria-labelledby="attend-lbl">
@@ -911,7 +910,7 @@ html[lang="en"] .gift-tag{font-size:14cqw}
     <div class="foot-div" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19.5s-6.8-4.3-6.8-9.6a3.9 3.9 0 0 1 6.8-2.5 3.9 3.9 0 0 1 6.8 2.5c0 5.3-6.8 9.6-6.8 9.6z"/></svg></div>
     <p class="foot-date" data-en="March 13, 2027">13 de marzo de 2027</p>
   </footer>
-  <dialog class="lb" id="lb" aria-label="Foto en grande" data-en-aria-label="Photo, enlarged">
+  <dialog class="viewer" id="lb" aria-label="Foto en grande" data-en-aria-label="Photo, enlarged">
     <button class="lb-x" id="lb-x" type="button" aria-label="Cerrar" data-en-aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="lb-track" id="lb-track"></div>
     <div class="lb-bar"><button class="lb-nav" id="lb-prev" type="button" aria-label="Foto anterior" data-en-aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="lb-n" id="lb-n" aria-live="polite"></span><button class="lb-nav" id="lb-next" type="button" aria-label="Foto siguiente" data-en-aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -940,15 +939,15 @@ const CONFIG = {
 // Idioma: español por defecto; la pestaña ES | EN traduce toda la invitación (textos con data-en / data-en-*)
 const T = {
   es: { pause: "Pausar la música", play: "Reproducir la música", opened: "Invitación abierta", next: "Siguiente", confirm: "Confirmar asistencia",
-    sending: "Enviando…", errName: "Escribe tu nombre completo.", errEmail: "Escribe un correo electrónico válido.", errAttend: "Elige si asistirás.",
+    sending: "Enviando…", errName: "Escribe tu nombre completo.", errAttend: "Elige si asistirás.",
     sendTo: "Enviar a", menuOpen: "Abrir el menú", menuClose: "Cerrar el menú",
     hi: n => `Hola, soy ${n}.`, yes: "¡Confirmo mi asistencia a su boda!", maybe: "Quizás pueda asistir a su boda.", no: "No podré asistir a su boda, pero los llevo en mi corazón.",
-    people: "Personas", guests: "Acompañantes", email: "Correo", phone: "Teléfono", diet: "Alergias o restricciones", message: "Mensaje" },
+    people: "Personas", guests: "Acompañantes", phone: "Teléfono", diet: "Alergias o restricciones", message: "Mensaje" },
   en: { pause: "Pause the music", play: "Play the music", opened: "Invitation opened", next: "Next", confirm: "Send RSVP",
-    sending: "Sending…", errName: "Please enter your full name.", errEmail: "Please enter a valid email address.", errAttend: "Please choose whether you will attend.",
+    sending: "Sending…", errName: "Please enter your full name.", errAttend: "Please choose whether you will attend.",
     sendTo: "Send to", menuOpen: "Open the menu", menuClose: "Close the menu",
     hi: n => `Hi, this is ${n}.`, yes: "I'm happy to confirm I will attend your wedding!", maybe: "I may be able to attend your wedding.", no: "I won't be able to attend your wedding, but you are in my heart.",
-    people: "Guests", guests: "Names", email: "Email", phone: "Phone", diet: "Allergies or restrictions", message: "Message" }
+    people: "Guests", guests: "Names", phone: "Phone", diet: "Allergies or restrictions", message: "Message" }
 };
 let lang = "es";
 const t = k => T[lang][k];
@@ -1137,7 +1136,6 @@ function buildMessage() {
   const lines = [t("hi")(val("r-name")), a === "si" ? t("yes") : a === "quizas" ? t("maybe") : t("no")];
   if (a !== "no") lines.push(`${t("people")}: ${party}`);
   if (a !== "no" && val("r-guests")) lines.push(`${t("guests")}: ${val("r-guests")}`);
-  lines.push(`${t("email")}: ${val("r-email")}`);
   if (val("r-phone")) lines.push(`${t("phone")}: ${val("r-phone")}`);
   if (val("r-diet")) lines.push(`${t("diet")}: ${val("r-diet")}`);
   if (val("r-msg")) lines.push(`${t("message")}: ${val("r-msg")}`);
@@ -1147,7 +1145,6 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   if (step === 0) {
     if (!val("r-name")) return fail(t("errName"));
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("r-email"))) return fail(t("errEmail"));
     if (!form.attend.value) return fail(t("errAttend"));
     return show(form.attend.value === "no" ? 2 : 1);
   }
