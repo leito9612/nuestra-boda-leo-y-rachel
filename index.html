@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>(function(){var V="1797111373";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var V="1797111734";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#6c1d2d">
@@ -861,7 +861,7 @@ html[lang="en"] .gift-tag{font-size:14cqw}
       <div class="step" data-step="0">
         <p class="step-title" data-en="Your details">Tus datos</p>
         <div class="f"><label for="r-name" data-en="Full name *">Nombre completo *</label><input id="r-name" name="name" type="text" autocomplete="name" placeholder="Ingrese su nombre completo" data-en-placeholder="Enter your full name"></div>
-        <div class="f"><label for="r-phone" data-en="Phone (optional)">Teléfono (opcional)</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000"></div>
+        <div class="f"><label for="r-phone" data-en="Phone *">Teléfono *</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 555 000 0000"></div>
         <div class="f"><span class="lbl" id="attend-lbl" data-en="Will you attend?">¿Asistirá?</span>
           <div class="choices" role="radiogroup" aria-labelledby="attend-lbl">
             <input class="vh" type="radio" name="attend" id="a-yes" value="si"><label class="choice" for="a-yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-en="Accept">Aceptar</span></label>
@@ -927,7 +927,7 @@ html[lang="en"] .gift-tag{font-size:14cqw}
 const CONFIG = {
   wedding: "2027-03-13T17:30:00-05:00",
   whatsapp: ["17862706399", "17868781706"], // números de los novios, con código de país, solo dígitos
-  // Aviso automático por WhatsApp a los novios (CallMeBot). Cuando cada novio active su número, pon aquí su apikey.
+  // Aviso automático por WhatsApp a los novios (CallMeBot): basta con que uno tenga su apikey; quien no la tenga no recibe aviso.
   notify: [
     { phone: "+17862706399", apikey: "" },
     { phone: "+17868781706", apikey: "" }
@@ -939,12 +939,12 @@ const CONFIG = {
 // Idioma: español por defecto; la pestaña ES | EN traduce toda la invitación (textos con data-en / data-en-*)
 const T = {
   es: { pause: "Pausar la música", play: "Reproducir la música", opened: "Invitación abierta", next: "Siguiente", confirm: "Confirmar asistencia",
-    sending: "Enviando…", errName: "Escribe tu nombre completo.", errAttend: "Elige si asistirás.",
+    sending: "Enviando…", errName: "Escribe tu nombre completo.", errPhone: "Escribe tu número de teléfono.", errAttend: "Elige si asistirás.",
     sendTo: "Enviar a", menuOpen: "Abrir el menú", menuClose: "Cerrar el menú",
     hi: n => `Hola, soy ${n}.`, yes: "¡Confirmo mi asistencia a su boda!", maybe: "Quizás pueda asistir a su boda.", no: "No podré asistir a su boda, pero los llevo en mi corazón.",
     people: "Personas", guests: "Acompañantes", phone: "Teléfono", diet: "Alergias o restricciones", message: "Mensaje" },
   en: { pause: "Pause the music", play: "Play the music", opened: "Invitation opened", next: "Next", confirm: "Send RSVP",
-    sending: "Sending…", errName: "Please enter your full name.", errAttend: "Please choose whether you will attend.",
+    sending: "Sending…", errName: "Please enter your full name.", errPhone: "Please enter your phone number.", errAttend: "Please choose whether you will attend.",
     sendTo: "Send to", menuOpen: "Open the menu", menuClose: "Close the menu",
     hi: n => `Hi, this is ${n}.`, yes: "I'm happy to confirm I will attend your wedding!", maybe: "I may be able to attend your wedding.", no: "I won't be able to attend your wedding, but you are in my heart.",
     people: "Guests", guests: "Names", phone: "Phone", diet: "Allergies or restrictions", message: "Message" }
@@ -1129,7 +1129,8 @@ function show(n) {
   nextBtn.textContent = n === 2 ? t("confirm") : t("next");
   errEl.hidden = true;
 }
-const autoNotify = () => CONFIG.notify.every(n => n.apikey);
+const notifyTo = () => CONFIG.notify.filter(n => n.apikey);
+const autoNotify = () => notifyTo().length > 0;
 function fail(msg) { errEl.textContent = msg; errEl.hidden = false; }
 function buildMessage() {
   const a = form.attend.value;
@@ -1145,6 +1146,7 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   if (step === 0) {
     if (!val("r-name")) return fail(t("errName"));
+    if (val("r-phone").replace(/\D/g, "").length < 7) return fail(t("errPhone"));
     if (!form.attend.value) return fail(t("errAttend"));
     return show(form.attend.value === "no" ? 2 : 1);
   }
@@ -1154,26 +1156,32 @@ form.addEventListener("submit", async e => {
     if (autoNotify()) {
       nextBtn.disabled = true;
       nextBtn.textContent = t("sending");
-      const note = `Nueva confirmación · Boda Leo & Rachel\n${msg}`;
-      await Promise.all(CONFIG.notify.map(n => fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(n.phone)}&text=${encodeURIComponent(note)}&apikey=${encodeURIComponent(n.apikey)}`, { mode: "no-cors", keepalive: true }).catch(() => {})));
+      const note = `*Nueva confirmación · Boda Leo & Rachel*\n${msg}`;
+      const sent = await Promise.all(notifyTo().map(n => fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(n.phone)}&text=${encodeURIComponent(note)}&apikey=${encodeURIComponent(n.apikey)}`, { mode: "no-cors", keepalive: true }).then(() => true, () => false)));
       nextBtn.disabled = false;
+      if (!sent.some(Boolean)) return manualSend(msg);
       document.getElementById("r-thanks").hidden = false;
       document.getElementById("r-manual").hidden = true;
       show(3);
       backBtn.hidden = true;
       return;
     }
-    document.getElementById("r-summary").textContent = msg;
-    CONFIG.whatsapp.forEach((num, i) => {
-      const a = document.getElementById("send-" + i);
-      a.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
-      a.classList.remove("done");
-      a.querySelector(".n").textContent = i + 1;
-      a.querySelector(".lb").textContent = `${t("sendTo")} ${fmtPhone(num)}`;
-    });
-    return show(3);
+    return manualSend(msg);
   }
 });
+function manualSend(msg) {
+  document.getElementById("r-summary").textContent = msg;
+  document.getElementById("r-thanks").hidden = true;
+  document.getElementById("r-manual").hidden = false;
+  CONFIG.whatsapp.forEach((num, i) => {
+    const a = document.getElementById("send-" + i);
+    a.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    a.classList.remove("done");
+    a.querySelector(".n").textContent = i + 1;
+    a.querySelector(".lb").textContent = `${t("sendTo")} ${fmtPhone(num)}`;
+  });
+  show(3);
+}
 backBtn.addEventListener("click", () => show(step === 2 && form.attend.value === "no" ? 0 : Math.max(0, step - 1)));
 CONFIG.whatsapp.forEach((_, i) => document.getElementById("send-" + i).addEventListener("click", e => {
   e.currentTarget.classList.add("done");
