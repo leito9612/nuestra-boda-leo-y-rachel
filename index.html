@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>(function(){var V="1797113209";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var V="1797113628";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#6c1d2d">
@@ -142,6 +142,16 @@ p,h1,h2,h3{margin:0}
 .tap-hint{font:italic 500 14px/1.4 var(--serif);color:#6b4650}
 .tap-hint[hidden]{display:none}
 /* photo viewer */
+/* Guarda la fecha: ventanita para elegir calendario (iPhone = archivo .ics, Android/otros = Google Calendar) */
+.calsheet{box-sizing:border-box;width:min(340px,calc(100% - 40px));padding:26px 22px 18px;border:1px solid #d9c6a0;border-radius:18px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 24px 60px -20px rgba(40,10,18,.6)}
+.calsheet::backdrop{background:rgba(28,7,13,.55)}
+.cal-t{margin:0;font:400 40px/1.05 var(--script);color:var(--accent)}
+.cal-d{margin:6px 0 0;font:500 15px/1.3 var(--serif);color:var(--muted)}
+.cal-q{margin:16px 0 10px;font:500 12px/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.cal-opts{display:flex;flex-direction:column;gap:10px}
+.cal-btn{font:600 16px/1.1 var(--serif);padding:15px 16px;background:transparent;color:var(--accent);border-color:var(--accent)}
+.cal-btn:first-child{background:var(--accent);color:#fff}
+.cal-x{all:unset;cursor:pointer;margin-top:14px;padding:8px 14px;font:500 15px/1 var(--serif);color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(28,7,13,.96);color:#f6e6d6;overflow:hidden}
 .viewer::backdrop{background:rgba(28,7,13,.6)}
 .viewer[open]{display:block}
@@ -243,9 +253,6 @@ p,h1,h2,h3{margin:0}
 .vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .vh:checked + .choice{border-color:var(--accent);background:#f6eaec;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .vh:focus-visible + .choice{outline:2px solid var(--accent);outline-offset:2px}
-.stepper{display:flex;align-items:center;gap:14px}
-.stepper button{width:40px;height:40px;border-radius:50%;border:1px solid #c9c0b0;background:#fffdf8;font:500 20px/1 var(--serif);color:var(--ink);cursor:pointer}
-.stepper output{font:400 24px/1 var(--display);min-width:1.5em;text-align:center}
 .nav{display:flex;gap:10px;margin-top:14px}
 .nav .btn{flex:1}
 .err{color:#a3283a;font:600 14px/1.35 var(--serif);text-align:center;margin-top:10px}
@@ -856,7 +863,7 @@ html[lang="en"] .gift-tag{font-size:14cqw}
     <h2 class="rsvp-title reveal" data-en="RSVP">Confirmar asistencia</h2>
     <p class="deadline reveal" data-en="Kindly reply by January 13, 2027">Antes del 13 de enero de 2027</p>
     <div class="divider gold reveal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19.5s-6.8-4.3-6.8-9.6a3.9 3.9 0 0 1 6.8-2.5 3.9 3.9 0 0 1 6.8 2.5c0 5.3-6.8 9.6-6.8 9.6z"/></svg></div>
-    <div class="steps reveal" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="steps reveal" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <form class="box rsvp-box reveal" id="rsvp" novalidate>
       <div class="step" data-step="0">
         <p class="step-title" data-en="Your details">Tus datos</p>
@@ -871,18 +878,12 @@ html[lang="en"] .gift-tag{font-size:14cqw}
         </div>
       </div>
       <div class="step" data-step="1" hidden>
-        <p class="step-title" data-en="Guests">Acompañantes</p>
-        <div class="f"><span class="lbl" id="party-lbl" data-en="How many people will attend, including you?">¿Cuántas personas asistirán, contándote a ti?</span>
-          <div class="stepper" role="group" aria-labelledby="party-lbl"><button type="button" id="p-minus" aria-label="Una persona menos" data-en-aria-label="One fewer person">−</button><output id="party" aria-live="polite">1</output><button type="button" id="p-plus" aria-label="Una persona más" data-en-aria-label="One more person">+</button></div>
-        </div>
-        <div class="f"><label for="r-guests" data-en="Names of your guests (optional)">Nombres de tus acompañantes (opcional)</label><textarea id="r-guests" name="guests" placeholder="Ej.: María López" data-en-placeholder="E.g.: Mary Lopez"></textarea></div>
-      </div>
-      <div class="step" data-step="2" hidden>
         <p class="step-title" data-en="A message">Un mensaje</p>
-        <div class="f"><label for="r-diet" data-en="Allergies or dietary restrictions (optional)">Alergias o restricciones alimentarias (opcional)</label><input id="r-diet" name="diet" type="text"></div>
+        <div class="f f-song"><label for="r-song" data-en="A song you’d love to hear that day (optional)">Una canción que quieras escuchar ese día (opcional)</label><input id="r-song" name="song" type="text" autocomplete="off" placeholder="Canción y artista" data-en-placeholder="Song and artist"></div>
+        <div class="f f-diet"><label for="r-diet" data-en="Allergies or dietary restrictions (optional)">Alergias o restricciones alimentarias (opcional)</label><input id="r-diet" name="diet" type="text"></div>
         <div class="f"><label for="r-msg" data-en="Message for the couple (optional)">Mensaje para los novios (opcional)</label><textarea id="r-msg" name="msg"></textarea></div>
       </div>
-      <div class="step" data-step="3" hidden>
+      <div class="step" data-step="2" hidden>
         <div class="thanks" id="r-thanks" hidden>
           <p class="thanks-title" data-en="Thank you!">¡Gracias!</p>
           <p id="r-thanks-text" data-en="Your reply has already reached Leo &amp; Rachel.">Tu respuesta ya les llegó a Leo &amp; Rachel.</p>
@@ -910,6 +911,16 @@ html[lang="en"] .gift-tag{font-size:14cqw}
     <div class="foot-div" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19.5s-6.8-4.3-6.8-9.6a3.9 3.9 0 0 1 6.8-2.5 3.9 3.9 0 0 1 6.8 2.5c0 5.3-6.8 9.6-6.8 9.6z"/></svg></div>
     <p class="foot-date" data-en="March 13, 2027">13 de marzo de 2027</p>
   </footer>
+  <dialog class="calsheet" id="calsheet" aria-labelledby="cal-t">
+    <p class="cal-t" id="cal-t" data-en="Save the date">Guarda la fecha</p>
+    <p class="cal-d" data-en="Saturday, March 13, 2027 · 5:00 PM">Sábado, 13 de marzo de 2027 · 17:00</p>
+    <p class="cal-q" data-en="Which calendar do you use?">¿Qué calendario usas?</p>
+    <div class="cal-opts" id="cal-opts">
+      <a class="btn cal-btn" id="cal-apple" href="boda.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-en="iPhone / Apple Calendar">Calendario de iPhone</span></a>
+      <a class="btn cal-btn" id="cal-google" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda%20de%20Leo%20%26%20Rachel&amp;dates=20270313T220000Z/20270314T050000Z&amp;ctz=America/New_York&amp;location=Lagos%20Ranch%2C%2017350%20SW%20236th%20St%2C%20Homestead%2C%20FL%2033031&amp;details=%C2%A1Nos%20casamos%20y%20no%20podemos%20imaginar%20este%20d%C3%ADa%20sin%20ti%21%20Invitaci%C3%B3n%3A%20https%3A%2F%2Fleito9612.github.io%2Fnuestra-boda-leo-y-rachel%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-en="Google Calendar (Android)">Google Calendar (Android)</span></a>
+    </div>
+    <button class="cal-x" type="button" id="cal-x" data-en="Close">Cerrar</button>
+  </dialog>
   <dialog class="viewer" id="lb" aria-label="Foto en grande" data-en-aria-label="Photo, enlarged">
     <button class="lb-x" id="lb-x" type="button" aria-label="Cerrar" data-en-aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="lb-track" id="lb-track"></div>
@@ -944,12 +955,12 @@ const T = {
     sending: "Enviando…", errName: "Escribe tu nombre completo.", errPhone: "Escribe tu número de teléfono.", errAttend: "Elige si asistirás.",
     sendTo: "Enviar a", menuOpen: "Abrir el menú", menuClose: "Cerrar el menú",
     hi: n => `Hola, soy ${n}.`, yes: "¡Confirmo mi asistencia a su boda!", maybe: "Quizás pueda asistir a su boda.", no: "No podré asistir a su boda, pero los llevo en mi corazón.",
-    people: "Personas", guests: "Acompañantes", phone: "Teléfono", diet: "Alergias o restricciones", message: "Mensaje" },
+    phone: "Teléfono", song: "Canción", diet: "Alergias o restricciones", message: "Mensaje" },
   en: { pause: "Pause the music", play: "Play the music", opened: "Invitation opened", next: "Next", confirm: "Send RSVP",
     sending: "Sending…", errName: "Please enter your full name.", errPhone: "Please enter your phone number.", errAttend: "Please choose whether you will attend.",
     sendTo: "Send to", menuOpen: "Open the menu", menuClose: "Close the menu",
     hi: n => `Hi, this is ${n}.`, yes: "I'm happy to confirm I will attend your wedding!", maybe: "I may be able to attend your wedding.", no: "I won't be able to attend your wedding, but you are in my heart.",
-    people: "Guests", guests: "Names", phone: "Phone", diet: "Allergies or restrictions", message: "Message" }
+    phone: "Phone", song: "Song", diet: "Allergies or restrictions", message: "Message" }
 };
 let lang = "es";
 const t = k => T[lang][k];
@@ -1103,6 +1114,16 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll("[data-album]").forEach(album => near.observe(album));
 } else document.querySelectorAll("[data-album]").forEach(eager);
 
+// Guarda la fecha / Agregar al calendario: en vez de bajar un archivo, deja elegir el calendario
+const calSheet = document.getElementById("calsheet");
+if (calSheet && calSheet.showModal) {
+  // en Android va primero Google Calendar
+  if (/Android/i.test(navigator.userAgent)) document.getElementById("cal-opts").prepend(document.getElementById("cal-google"));
+  document.querySelectorAll('a[href="boda.ics"]:not(#cal-apple)').forEach(a => a.addEventListener("click", e => { e.preventDefault(); calSheet.showModal(); }));
+  document.getElementById("cal-x").addEventListener("click", () => calSheet.close());
+  calSheet.addEventListener("click", e => { if (e.target === calSheet) calSheet.close(); });
+  calSheet.querySelectorAll(".cal-btn").forEach(a => a.addEventListener("click", () => setTimeout(() => calSheet.close(), 300)));
+}
 // Cómo llegar: Apple Maps en iPhone, iPad y Mac; Google Maps en los demás
 if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) document.querySelectorAll("a[data-apple]").forEach(a => { a.href = a.dataset.apple; });
 
@@ -1116,10 +1137,7 @@ const pips = [...document.querySelectorAll(".steps i")];
 const errEl = document.getElementById("r-err");
 const backBtn = document.getElementById("r-back");
 const nextBtn = document.getElementById("r-next");
-const partyOut = document.getElementById("party");
-let step = 0, party = 1;
-document.getElementById("p-minus").addEventListener("click", () => { party = Math.max(1, party - 1); partyOut.textContent = party; });
-document.getElementById("p-plus").addEventListener("click", () => { party = Math.min(10, party + 1); partyOut.textContent = party; });
+let step = 0;
 const fmtPhone = d => d.length === 11 && d[0] === "1" ? `(${d.slice(1, 4)}) ${d.slice(4, 7)}-${d.slice(7)}` : "+" + d;
 const val = id => document.getElementById(id).value.trim();
 function show(n) {
@@ -1127,14 +1145,18 @@ function show(n) {
   stepEls.forEach((el, i) => (el.hidden = i !== n));
   pips.forEach((p, i) => p.classList.toggle("on", i === n));
   backBtn.hidden = n === 0;
-  nextBtn.hidden = n === 3;
-  nextBtn.textContent = n === 2 ? t("confirm") : t("next");
+  nextBtn.hidden = n === 2;
+  nextBtn.textContent = n === 1 ? t("confirm") : t("next");
+  // quien no puede ir solo ve el mensaje para los novios
+  const no = form.attend.value === "no";
+  form.querySelector(".f-song").hidden = no;
+  form.querySelector(".f-diet").hidden = no;
   errEl.hidden = true;
 }
 // Avisos automáticos: Telegram (si hay bot) y WhatsApp vía CallMeBot (a quien tenga apikey)
 const tg = CONFIG.telegram;
 const notifyUrls = msg => [
-  ...(tg.token && tg.chat ? [`https://api.telegram.org/bot${tg.token}/sendMessage?chat_id=${encodeURIComponent(tg.chat)}&text=${encodeURIComponent(`${document.getElementById("a-no").checked ? "❌ No podrá asistir" : "✅ ¡Confirmó asistencia!"} · Boda Leo & Rachel\n\n${msg}`)}`] : []),
+  ...(tg.token && tg.chat ? [`https://api.telegram.org/bot${tg.token}/sendMessage?chat_id=${encodeURIComponent(tg.chat)}&text=${encodeURIComponent(`${{ si: "✅ ¡Confirmó asistencia!", quizas: "🤔 Tal vez pueda asistir", no: "❌ No podrá asistir" }[form.attend.value] || "💌 Nueva respuesta"} · Boda Leo & Rachel\n\n${msg}`)}`] : []),
   ...CONFIG.notify.filter(n => n.apikey).map(n => `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(n.phone)}&text=${encodeURIComponent(`*Nueva confirmación · Boda Leo & Rachel*\n${msg}`)}&apikey=${encodeURIComponent(n.apikey)}`)
 ];
 const autoNotify = () => notifyUrls("").length > 0;
@@ -1142,10 +1164,9 @@ function fail(msg) { errEl.textContent = msg; errEl.hidden = false; }
 function buildMessage() {
   const a = form.attend.value;
   const lines = [t("hi")(val("r-name")), a === "si" ? t("yes") : a === "quizas" ? t("maybe") : t("no")];
-  if (a !== "no") lines.push(`${t("people")}: ${party}`);
-  if (a !== "no" && val("r-guests")) lines.push(`${t("guests")}: ${val("r-guests")}`);
   if (val("r-phone")) lines.push(`${t("phone")}: ${val("r-phone")}`);
-  if (val("r-diet")) lines.push(`${t("diet")}: ${val("r-diet")}`);
+  if (a !== "no" && val("r-song")) lines.push(`🎵 ${t("song")}: ${val("r-song")}`);
+  if (a !== "no" && val("r-diet")) lines.push(`${t("diet")}: ${val("r-diet")}`);
   if (val("r-msg")) lines.push(`${t("message")}: ${val("r-msg")}`);
   return lines.join("\n");
 }
@@ -1155,10 +1176,9 @@ form.addEventListener("submit", async e => {
     if (!val("r-name")) return fail(t("errName"));
     if (val("r-phone").replace(/\D/g, "").length < 7) return fail(t("errPhone"));
     if (!form.attend.value) return fail(t("errAttend"));
-    return show(form.attend.value === "no" ? 2 : 1);
+    return show(1);
   }
-  if (step === 1) return show(2);
-  if (step === 2) {
+  if (step === 1) {
     const msg = buildMessage();
     if (autoNotify()) {
       nextBtn.disabled = true;
@@ -1168,7 +1188,7 @@ form.addEventListener("submit", async e => {
       if (!sent.some(Boolean)) return manualSend(msg);
       document.getElementById("r-thanks").hidden = false;
       document.getElementById("r-manual").hidden = true;
-      show(3);
+      show(2);
       backBtn.hidden = true;
       return;
     }
@@ -1186,9 +1206,9 @@ function manualSend(msg) {
     a.querySelector(".n").textContent = i + 1;
     a.querySelector(".lb").textContent = `${t("sendTo")} ${fmtPhone(num)}`;
   });
-  show(3);
+  show(2);
 }
-backBtn.addEventListener("click", () => show(step === 2 && form.attend.value === "no" ? 0 : Math.max(0, step - 1)));
+backBtn.addEventListener("click", () => show(Math.max(0, step - 1)));
 CONFIG.whatsapp.forEach((_, i) => document.getElementById("send-" + i).addEventListener("click", e => {
   e.currentTarget.classList.add("done");
   e.currentTarget.querySelector(".n").textContent = "✓";
