@@ -139,7 +139,8 @@ footer a{color:var(--wine)}
 
 <script>
 // Las fotos y videos se mandan al bot de Telegram de los novios (@BodaLeoRachelBot), el mismo de las confirmaciones.
-const TG = { token: "9060972046:AAE2j0JR2JayMQCclp3AYSNLMYOjlbhPceA", chat: "6369596847" };
+// Se suben una vez al primer chat y Telegram le pasa una copia a los demás (sin volver a subir el archivo).
+const TG = { token: "9060972046:AAE2j0JR2JayMQCclp3AYSNLMYOjlbhPceA", chats: ["6369596847"] };
 const MB = 1024 * 1024;
 const MAX = 50 * MB;        // límite de Telegram para lo que sube un bot
 const MAX_PHOTO = 10 * MB;  // más grande que esto va como archivo (sin comprimir)
@@ -206,7 +207,7 @@ const isHeic = f => /hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
 function post(method, field, file, caption, onProgress) {
   return new Promise(resolve => {
     const fd = new FormData();
-    fd.append("chat_id", TG.chat);
+    fd.append("chat_id", TG.chats[0]);
     fd.append("caption", caption);
     if (method === "sendVideo") fd.append("supports_streaming", "true");
     fd.append(field, file, file.name || (field + (isVideo(file) ? ".mp4" : ".jpg")));
@@ -228,13 +229,19 @@ async function sendOne(file, caption, onProgress) {
   for (const [method, field] of ways) {
     for (let attempt = 0; attempt < 4; attempt++) {
       const r = await post(method, field, file, caption, onProgress);
-      if (r.ok) return true;
+      if (r.ok) return r.result;
       if (r.error_code === 429) { await sleep(((r.parameters && r.parameters.retry_after) || 3) * 1000 + 300); continue; }
       if (r.network) { await sleep(1500 * (attempt + 1)); continue; }
       break; // Telegram lo rechazó con este método: probar el siguiente
     }
   }
-  return false;
+  return null;
+}
+
+// Copia a los demás chats (Rachel, etc.)
+function copyToOthers(sent) {
+  return Promise.all(TG.chats.slice(1).map(chat =>
+    fetch(`https://api.telegram.org/bot${TG.token}/copyMessage?chat_id=${encodeURIComponent(chat)}&from_chat_id=${encodeURIComponent(TG.chats[0])}&message_id=${sent.message_id}`).catch(() => null)));
 }
 
 let busy = false, last = null;
@@ -280,7 +287,7 @@ async function upload(files) {
         if (ring) ring.style.setProperty("--p", Math.round(p * 100) + "%");
         $("bar").style.width = Math.min(100, (sent + p * f.size) / total * 100) + "%";
       });
-      if (good) { ok++; el.classList.add("done"); el.querySelector(".ov").innerHTML = "<span>✓</span>"; }
+      if (good) { await copyToOthers(good); ok++; el.classList.add("done"); el.querySelector(".ov").innerHTML = "<span>✓</span>"; }
       else { el.classList.add("fail"); el.querySelector(".ov").textContent = t("fail"); errs.push("fail"); }
     }
     sent += f.size;
