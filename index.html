@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>(function(){var V="1797113628";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var V="1797209479";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&t>V&&new URLSearchParams(location.search).get("v")!==t)location.replace(location.pathname+"?v="+t+location.hash)}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#6c1d2d">
@@ -91,8 +91,6 @@ p,h1,h2,h3{margin:0}
 .hero-names{font:400 62px/1.05 var(--script);margin-top:4px}
 .hero-date{font:italic 500 21px/1.3 var(--serif)}
 .hero-place{font:500 12px/1.4 var(--serif);letter-spacing:.24em;text-transform:uppercase}
-.save-date{margin-top:14px;color:#fff;text-decoration:none;font:500 12px/1 var(--serif);letter-spacing:.24em;text-transform:uppercase;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.75)}
-.save-date:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .hero-chev{position:absolute;bottom:22px;left:50%;width:22px;margin-left:-11px;color:rgba(255,255,255,.8)}
 .hero-chev svg{width:22px;height:22px;display:block}
 .photo-img{display:grid;place-items:center;background:linear-gradient(#ebe7e0,#dcd5cb);color:#a39a90}
@@ -142,16 +140,6 @@ p,h1,h2,h3{margin:0}
 .tap-hint{font:italic 500 14px/1.4 var(--serif);color:#6b4650}
 .tap-hint[hidden]{display:none}
 /* photo viewer */
-/* Guarda la fecha: ventanita para elegir calendario (iPhone = archivo .ics, Android/otros = Google Calendar) */
-.calsheet{box-sizing:border-box;width:min(340px,calc(100% - 40px));padding:26px 22px 18px;border:1px solid #d9c6a0;border-radius:18px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 24px 60px -20px rgba(40,10,18,.6)}
-.calsheet::backdrop{background:rgba(28,7,13,.55)}
-.cal-t{margin:0;font:400 40px/1.05 var(--script);color:var(--accent)}
-.cal-d{margin:6px 0 0;font:500 15px/1.3 var(--serif);color:var(--muted)}
-.cal-q{margin:16px 0 10px;font:500 12px/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-.cal-opts{display:flex;flex-direction:column;gap:10px}
-.cal-btn{font:600 16px/1.1 var(--serif);padding:15px 16px;background:transparent;color:var(--accent);border-color:var(--accent)}
-.cal-btn:first-child{background:var(--accent);color:#fff}
-.cal-x{all:unset;cursor:pointer;margin-top:14px;padding:8px 14px;font:500 15px/1 var(--serif);color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(28,7,13,.96);color:#f6e6d6;overflow:hidden}
 .viewer::backdrop{background:rgba(28,7,13,.6)}
 .viewer[open]{display:block}
@@ -638,7 +626,6 @@ html[lang="en"] .gift-tag{font-size:14cqw}
       <h1 class="hero-names fade">Leo &amp; Rachel</h1>
       <p class="hero-date fade" data-en="Saturday, March 13, 2027">sábado, 13 de marzo de 2027</p>
       <p class="hero-place fade">Lagos Ranch</p>
-      <a class="save-date fade" href="boda.ics" data-en="Save the date">Guarda la fecha</a>
     </div>
     <span class="hero-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
   </section>
@@ -851,7 +838,7 @@ html[lang="en"] .gift-tag{font-size:14cqw}
         <a class="v-photo" href="https://www.google.com/maps/search/?api=1&amp;query=Lagos%20Ranch%2C%2017350%20SW%20236th%20St%2C%20Homestead%2C%20FL%2033031" data-apple="https://maps.apple.com/place?address=17350%20SW%20236th%20St,%20Homestead,%20FL%20%2033031,%20United%20States&amp;coordinate=25.546313,-80.473412&amp;name=Lagos%20Ranch&amp;place-id=I450EBEBB2ACDEAA0" target="_blank" rel="noopener" aria-label="Ver Lagos Ranch en el mapa" data-en-aria-label="See Lagos Ranch on the map"><img src="lugar-mini2.jpg?v=25078950" alt="" width="700" height="538" loading="lazy" decoding="async"></a>
       </div>
       <a class="btn btn-solid v-btn" id="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lagos%20Ranch%2C%2017350%20SW%20236th%20St%2C%20Homestead%2C%20FL%2033031" data-apple="https://maps.apple.com/place?address=17350%20SW%20236th%20St,%20Homestead,%20FL%20%2033031,%20United%20States&amp;coordinate=25.546313,-80.473412&amp;name=Lagos%20Ranch&amp;place-id=I450EBEBB2ACDEAA0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5 3.5 10.6l7.3 2.6 2.6 7.3z"/></svg><span data-en="Get directions">Cómo llegar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="v-arrow"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-line v-btn" href="boda.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-en="Add to calendar">Agregar al calendario</span></a>
+      <a class="btn btn-line v-btn" id="cal-btn" href="boda.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-en="Add to calendar">Agregar al calendario</span></a>
     </div>
       </section>
   <div class="divider reveal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19.5s-6.8-4.3-6.8-9.6a3.9 3.9 0 0 1 6.8-2.5 3.9 3.9 0 0 1 6.8 2.5c0 5.3-6.8 9.6-6.8 9.6z"/></svg></div>
@@ -911,16 +898,6 @@ html[lang="en"] .gift-tag{font-size:14cqw}
     <div class="foot-div" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19.5s-6.8-4.3-6.8-9.6a3.9 3.9 0 0 1 6.8-2.5 3.9 3.9 0 0 1 6.8 2.5c0 5.3-6.8 9.6-6.8 9.6z"/></svg></div>
     <p class="foot-date" data-en="March 13, 2027">13 de marzo de 2027</p>
   </footer>
-  <dialog class="calsheet" id="calsheet" aria-labelledby="cal-t">
-    <p class="cal-t" id="cal-t" data-en="Save the date">Guarda la fecha</p>
-    <p class="cal-d" data-en="Saturday, March 13, 2027 · 5:00 PM">Sábado, 13 de marzo de 2027 · 17:00</p>
-    <p class="cal-q" data-en="Which calendar do you use?">¿Qué calendario usas?</p>
-    <div class="cal-opts" id="cal-opts">
-      <a class="btn cal-btn" id="cal-apple" href="boda.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-en="iPhone / Apple Calendar">Calendario de iPhone</span></a>
-      <a class="btn cal-btn" id="cal-google" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda%20de%20Leo%20%26%20Rachel&amp;dates=20270313T220000Z/20270314T050000Z&amp;ctz=America/New_York&amp;location=Lagos%20Ranch%2C%2017350%20SW%20236th%20St%2C%20Homestead%2C%20FL%2033031&amp;details=%C2%A1Nos%20casamos%20y%20no%20podemos%20imaginar%20este%20d%C3%ADa%20sin%20ti%21%20Invitaci%C3%B3n%3A%20https%3A%2F%2Fleito9612.github.io%2Fnuestra-boda-leo-y-rachel%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-en="Google Calendar (Android)">Google Calendar (Android)</span></a>
-    </div>
-    <button class="cal-x" type="button" id="cal-x" data-en="Close">Cerrar</button>
-  </dialog>
   <dialog class="viewer" id="lb" aria-label="Foto en grande" data-en-aria-label="Photo, enlarged">
     <button class="lb-x" id="lb-x" type="button" aria-label="Cerrar" data-en-aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="lb-track" id="lb-track"></div>
@@ -1114,16 +1091,18 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll("[data-album]").forEach(album => near.observe(album));
 } else document.querySelectorAll("[data-album]").forEach(eager);
 
-// Guarda la fecha / Agregar al calendario: en vez de bajar un archivo, deja elegir el calendario
-const calSheet = document.getElementById("calsheet");
-if (calSheet && calSheet.showModal) {
-  // en Android va primero Google Calendar
-  if (/Android/i.test(navigator.userAgent)) document.getElementById("cal-opts").prepend(document.getElementById("cal-google"));
-  document.querySelectorAll('a[href="boda.ics"]:not(#cal-apple)').forEach(a => a.addEventListener("click", e => { e.preventDefault(); calSheet.showModal(); }));
-  document.getElementById("cal-x").addEventListener("click", () => calSheet.close());
-  calSheet.addEventListener("click", e => { if (e.target === calSheet) calSheet.close(); });
-  calSheet.querySelectorAll(".cal-btn").forEach(a => a.addEventListener("click", () => setTimeout(() => calSheet.close(), 300)));
-}
+// Agregar al calendario: va directo al calendario de cada aparato (el teléfono siempre pide confirmar con un toque)
+(() => {
+  const btn = document.getElementById("cal-btn");
+  const ua = navigator.userAgent;
+  const ics = new URL("boda.ics", location.href);
+  const iOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const mac = !iOS && /Macintosh/.test(ua);
+  const safari = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|Instagram|FBAN|FBAV|Line\//.test(ua);
+  if (iOS && safari) btn.href = ics.href;                                     // iPhone (Safari): muestra el evento con "Agregar"
+  else if (iOS || mac) btn.href = "webcal://" + ics.host + ics.pathname;      // otros navegadores de iPhone y Mac: abre la app Calendario
+  else { btn.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Leo%20%26%20Rachel&dates=20270313T220000Z/20270314T050000Z&ctz=America/New_York&location=Lagos%20Ranch%2C%2017350%20SW%20236th%20St%2C%20Homestead%2C%20FL%2033031&details=%C2%A1Nos%20casamos%20y%20no%20podemos%20imaginar%20este%20d%C3%ADa%20sin%20ti%21%20Invitaci%C3%B3n%3A%20https%3A%2F%2Fleito9612.github.io%2Fnuestra-boda-leo-y-rachel%2F"; btn.target = "_blank"; btn.rel = "noopener"; }  // Android y computadoras: Google Calendar con el evento listo
+})();
 // Cómo llegar: Apple Maps en iPhone, iPad y Mac; Google Maps en los demás
 if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) document.querySelectorAll("a[data-apple]").forEach(a => { a.href = a.dataset.apple; });
 
